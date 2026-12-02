@@ -13,7 +13,7 @@ import { RouterOutlet } from '@angular/router';
   styles: [`
     .app-container {
       position: relative;
-      min-height: 100vh;
+      min-height: 100dvh;
     }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,

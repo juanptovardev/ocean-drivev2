@@ -95,7 +95,6 @@
 html {
   font-size: 14px;
   /* Default is 16px. 14px scales the UI down to ~87.5% */
-  scroll-behavior: smooth;
 }
 
 /* Global Styles */
@@ -1004,3 +1003,7 @@ a:hover svg {
     font-variant-numeric: tabular-nums;
 }
 
+
+/* Sin smooth global: con contenido diferido Chrome bloquea el wheel antes del final */
+/* clip no crea contenedor de scroll; hidden en body corta el final de la pagina */
+html, body { overflow-x: clip; }
