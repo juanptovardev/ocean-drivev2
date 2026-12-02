@@ -62,3 +62,7 @@ php -l server/src/Database.php   # lint PHP manual (CI hace find sobre todo serv
 
 Salud: `context-mode doctor` (PASS) · `headroom --version` (0.41.0+) ·
 `%APPDATA%\antislop\settings.json` = `during`. Incumplir cualquiera de las 4 = STOP y escalar.
+
+## Plan de mejora pendiente (v1.2)
+
+Ejecutar `PLAN_MEJORAS_1.2.md` en orden WP1 a WP7 cuando el usuario pida mejoras.
