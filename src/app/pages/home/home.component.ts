@@ -29,22 +29,38 @@ import { BookingService } from '../../../services/booking.service';
       <div class="-mt-16 relative z-10">
         <app-vehicles3></app-vehicles3>
       </div>
-      <div>
+      @defer (on viewport) {
         <app-features></app-features>
-      </div>
-      <div>
+      } @placeholder {
+        <div class="h-72"></div>
+      }
+      @defer (on viewport) {
         <app-requisitos></app-requisitos>
-      </div>
-      <div>
+      } @placeholder {
+        <div class="h-96"></div>
+      }
+      @defer (on viewport) {
         <app-experience></app-experience>
-      </div>
-      <div>
+      } @placeholder {
+        <div class="h-96"></div>
+      }
+      @defer (on viewport) {
         <app-location-map></app-location-map>
-      </div>
-      <app-brand-slider></app-brand-slider>
-      <div class="mt-10">
-        <app-faq></app-faq>
-      </div>
+      } @placeholder {
+        <div class="h-96"></div>
+      }
+      @defer (on viewport) {
+        <app-brand-slider></app-brand-slider>
+      } @placeholder {
+        <div class="h-40"></div>
+      }
+      @defer (on viewport) {
+        <div class="mt-10">
+          <app-faq></app-faq>
+        </div>
+      } @placeholder {
+        <div class="h-96"></div>
+      }
     </main>
     <app-footer></app-footer>
   `,

@@ -2,21 +2,17 @@ import { Routes } from '@angular/router';
 import { adminGuard } from './app/guards/admin.guard';
 import { authGuard } from './app/guards/auth.guard';
 import { bookingStepGuard } from './app/guards/booking-step.guard';
-import { HomeComponent } from './app/pages/home/home.component';
-import { ServiciosComponent } from './app/pages/servicios/servicios.component';
-import { NosotrosComponent } from './app/pages/nosotros/nosotros.component';
-import { ReservasComponent } from './app/pages/reservas/reservas.component';
 
 export const routes: Routes = [
-    { path: '', component: HomeComponent },
+    { path: '', loadComponent: () => import('./app/pages/home/home.component').then(m => m.HomeComponent) },
     { path: 'home', redirectTo: '', pathMatch: 'full' },
-    { path: 'servicios', component: ServiciosComponent },
-    { path: 'nosotros', component: NosotrosComponent },
+    { path: 'servicios', loadComponent: () => import('./app/pages/servicios/servicios.component').then(m => m.ServiciosComponent) },
+    { path: 'nosotros', loadComponent: () => import('./app/pages/nosotros/nosotros.component').then(m => m.NosotrosComponent) },
     { path: 'login', loadComponent: () => import('./app/pages/login/login.component').then(m => m.LoginComponent) },
     { path: 'register', loadComponent: () => import('./app/pages/register/register.component').then(m => m.RegisterComponent) },
     { path: 'profile', loadComponent: () => import('./app/pages/profile/profile.component').then(m => m.ProfileComponent), canActivate: [authGuard] },
     { path: 'politicas', loadComponent: () => import('./app/pages/politicas/politicas.component').then(m => m.PoliticasComponent) },
-    { path: 'reservas', component: ReservasComponent, canActivate: [authGuard] },
+    { path: 'reservas', loadComponent: () => import('./app/pages/reservas/reservas.component').then(m => m.ReservasComponent), canActivate: [authGuard] },
     { path: 'paso-1', loadComponent: () => import('./app/pages/paso-1/paso-1.component').then(m => m.Paso1Component) },
     { path: 'paso-2', loadComponent: () => import('./app/pages/paso-2/paso-2.component').then(m => m.Paso2Component), canActivate: [bookingStepGuard] },
     { path: 'paso-3', loadComponent: () => import('./app/pages/paso-3/paso-3.component').then(m => m.Paso3Component), canActivate: [bookingStepGuard] },
